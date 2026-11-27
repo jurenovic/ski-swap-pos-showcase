@@ -11,8 +11,17 @@ the venue's WiFi, with no internet dependency during the event.
 </p>
 
 <p align="center">
-  <img src="assets/cashier-search.png" alt="Cashier: sticker lookup" width="404">&nbsp;
-  <img src="assets/cashier-sold.png" alt="Cashier: already-sold guard with full item history" width="404">
+  <img src="assets/cashier-search.png" alt="Cashier: scan a sticker into the cart" width="404">&nbsp;
+  <img src="assets/cashier-sold.png" alt="Cashier: already-sold guard" width="404">
+</p>
+
+<p align="center">
+  <img src="assets/master-pregled.png" alt="Master dashboard: Pregled with the sidebar nav" width="820">
+</p>
+
+<p align="center">
+  <img src="assets/exit-idle.png" alt="Exit PWA: scan a receipt QR" width="280">&nbsp;
+  <img src="assets/exit-mid.png" alt="Exit PWA: checking stickers on a sale" width="280">
 </p>
 
 ## Why it exists
@@ -27,7 +36,7 @@ Smučarski Sejem is built around that reality:
   master — two cashiers scanning the same sticker at the same instant produce a
   deterministic conflict, not a double sale.
 - **Survives losing half of itself.** An optional second master runs on a public
-  VPS and stays paired with the LAN master over a Hyperswarm DHT link. If either
+  VPS and stays paired with the LAN master over a WSS 443 link. If either
   side goes silent for 30+ seconds, the other automatically takes over its role.
 - **Everyone gets their money.** Consignors scan a QR on their receipt to see,
   from anywhere, which of their items sold and what they're owed.
@@ -59,7 +68,7 @@ flowchart LR
         P["Seller status page<br/>/s/&lt;publicId&gt; on receipts"]
     end
 
-    M <-. "Hyperswarm DHT link<br/>cross-replication +<br/>auto-escalation on peer loss" .-> V
+    M <-. "WSS 443 peer link<br/>cross-replication +<br/>auto-escalation on peer loss" .-> V
     X -. "LTE failover" .-> V
     C -. "failover URL" .-> V
     V --- P
